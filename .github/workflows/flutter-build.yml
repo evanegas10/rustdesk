@@ -48,6 +48,12 @@ env:
   SIGN_BASE_URL: "${{ secrets.SIGN_BASE_URL }}"
 
 jobs:
+  build-windows:
+    runs-on: windows-latest
+    env:
+      CARGO_TERM_COLOR: always
+      RENDEZVOUS_SERVER: "rustdek.siifweb.com"
+      RS_PUB_KEY: "gXHOjM0iz7ZEwbUWC6k0t6fyZtJ8Vwd2ppTogbAssF8="
   generate-bridge:
     uses: ./.github/workflows/bridge.yml
 
